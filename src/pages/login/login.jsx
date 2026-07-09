@@ -1,11 +1,74 @@
+// import React, { useState } from "react";
+// import { Link } from "react-router-dom";
+// import { signInWithEmailAndPassword } from "firebase/auth";
+// import {auth} from "../../utils/firebaseConfiguration/firebase";
+// import setCookie from 'js-cookie';
+// import { useNavigate } from "react-router-dom";
+// const LogIn = ()=>{
+    // const [email,setEmail] = useState('');
+    // const [password,setPassword] = useState('');
+    // const navigation = useNavigate()
+    // //signupHandler
+    // const loginHandler = async ()=>{
+    //     try{
+    //         const saveUser = await signInWithEmailAndPassword(auth,email,password)
+    //         alert('user has successfully loggedIn')
+    //         console.log(saveUser)
+    //         navigation('/')
+    //         //get token
+    //         const token = await saveUser?.user.getIdToken();
+    //         // console.log(token) 
+    //         //storing token in cookie
+              
+    //             setCookie.set('myToken',token,{expires: 3/24})
+
+    //     }
+    //     catch(error){
+    //         console.log(error)
+    //     }
+    //     //clear input
+    //     setEmail('');
+    //     setPassword('')
+    // }
+//     return(
+//         <div>
+//             <h1>Login</h1>
+//             <input type="email" placeholder="Enter your email" autoComplete="new-email" 
+//             onChange={(e)=>setEmail(e.target.value)} value={email}/><br/>
+
+//             <input type="password" placeholder="Enter your password" autoComplete="new-password" 
+//             onChange={(e)=>setPassword(e.target.value)} value={password}/><br/>
+
+//             <button onClick={loginHandler}>login</button><br/>
+//             <p>Don't have an account<Link to='/signup'>signup</Link></p>
+//         </div>
+//     )
+// }
+// export default LogIn;
+
+
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import {auth} from "../../utils/firebaseConfiguration/firebase";
 import setCookie from 'js-cookie';
+// import './login.css'
 import { useNavigate } from "react-router-dom";
-const LogIn = ()=>{
-    const [email,setEmail] = useState('');
+import {
+  MDBBtn,
+  MDBContainer,
+  MDBRow,
+  MDBCol,
+  MDBCard,
+  MDBCardBody,
+  MDBInput,
+  MDBIcon
+}
+from 'mdb-react-ui-kit';
+
+const LogIn = ()=> {
+        const [email,setEmail] = useState('');
     const [password,setPassword] = useState('');
     const navigation = useNavigate()
     //signupHandler
@@ -30,18 +93,42 @@ const LogIn = ()=>{
         setEmail('');
         setPassword('')
     }
-    return(
-        <div>
-            <h1>Login</h1>
-            <input type="email" placeholder="Enter your email" autoComplete="new-email" 
-            onChange={(e)=>setEmail(e.target.value)} value={email}/><br/>
+  return (
+    <MDBContainer fluid>
 
-            <input type="password" placeholder="Enter your password" autoComplete="new-password" 
-            onChange={(e)=>setPassword(e.target.value)} value={password}/><br/>
+      <MDBRow className='d-flex justify-content-center align-items-center h-100'>
+        <MDBCol col='12'>
 
-            <button onClick={loginHandler}>login</button><br/>
-            <p>Don't have an account<Link to='/signup'>signup</Link></p>
-        </div>
-    )
+          <MDBCard className='bg-dark text-white my-5 mx-auto' style={{borderRadius: '1rem', maxWidth: '400px'}}>
+            <MDBCardBody className='p-5 d-flex flex-column align-items-center mx-auto w-100'>
+
+              <h2 className="fw-bold mb-2 text-uppercase">Login</h2>
+              <p className="text-white-50 mb-5">Please enter your login email and password!</p>
+
+              <MDBInput wrapperClass='mb-4 mx-5 w-100' labelClass='text-white' label='Email address' id='formControlLg' type='email' size="lg"
+              onChange={(e)=>setEmail(e.target.value)} value={email} autoComplete="new-email" style={{color:'white'}}/>
+              <MDBInput wrapperClass='mb-4 mx-5 w-100' labelClass='text-white' label='Password' id='formControlLg' type='password' size="lg"
+               onChange={(e)=>setPassword(e.target.value)} value={password} autoComplete="new-password" style={{color:'white'}}/>
+
+              <MDBBtn outline className='mx-2 px-5' color='white' size='lg'
+              onClick={loginHandler}>
+                Login
+              </MDBBtn>
+
+             
+
+              <div>
+                <p className="mb-0">Don't have an account? <Link to='/signup' class="text-white-50 fw-bold">Sign Up</Link></p>
+
+              </div>
+            </MDBCardBody>
+          </MDBCard>
+
+        </MDBCol>
+      </MDBRow>
+
+    </MDBContainer>
+  );
 }
+
 export default LogIn;
