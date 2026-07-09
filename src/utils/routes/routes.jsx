@@ -5,6 +5,7 @@ import About from "../../pages/about/about";
 import Contact from "../../pages/contact/contact";
 import LogIn from "../../pages/login/login";
 import Signup from "../../pages/signup/signup";
+import Profile from "../../pages/profilePage/profile";
 import PublicRoutes from "./publicRoutes/publicRoutes";
 import PrivateRoutes from "./privateRoutes/privateRoutes";
 import getCookie from 'js-cookie';
@@ -24,6 +25,7 @@ const AppRoutes = ()=>{
          <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/contact" element={<Contact/>}/>
+        <Route path="/profile" element={<Profile/>}/>
        </Route>
 
        {/* catch all routes */}
