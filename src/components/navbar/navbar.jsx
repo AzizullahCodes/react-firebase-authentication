@@ -64,9 +64,9 @@ const Navbar = () => {
    
 
   return (
-    <nav className="navbar">
+    <nav className="custom-navbar">
 
-      <div className="nav-container">
+      <div className="custom-nav-container">
 
         {/* Logo */}
         <Link to="/" className="logo">
@@ -84,7 +84,7 @@ const Navbar = () => {
         </div>
 
         {/* Nav Links */}
-        <ul className={`nav-links ${menuOpen ? "show" : ""}`}>
+        <ul className={`custom-nav-links ${menuOpen ? "show" : ""}`}>
           <li>
             <Link to="/">Home</Link>
           </li>

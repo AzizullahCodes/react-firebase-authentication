@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 
-.navbar {
+.custom-navbar {
   width: 100%;
   /* position: sticky;
   top: 0;
@@ -16,10 +16,10 @@
   border-bottom: 1px solid #ececec;
 }
 
-.nav-container {
+.custom-nav-container {
   max-width: 1300px;
   margin: auto;
-  padding: 15px 30px;
+  padding: 10px 30px;
 
   display: flex;
   justify-content: space-between;
@@ -41,27 +41,27 @@
 
 /* Links */
 
-.nav-links {
+.custom-nav-links {
   display: flex;
   align-items: center;
   gap: 35px;
   list-style: none;
 }
 
-.nav-links li a {
+.custom-nav-links li a {
   text-decoration: none;
   color: #4b5563;
   font-weight: 600;
   transition: 0.3s;
 }
 
-.nav-links li a:hover {
+.custom-nav-links li a:hover {
   color: #7c3aed;
 }
 
 /* Buttons */
 
-.nav-buttons {
+.custom-nav-buttons {
   display: flex;
   gap: 12px;
   margin-left: 20px;
@@ -87,6 +87,7 @@
   text-decoration: none;
   padding: 10px 22px;
   border-radius: 10px;
+  
 
   background: linear-gradient(
     135deg,
@@ -101,7 +102,9 @@
 }
 
 .logout-btn:hover {
-  transform: translateY(-2px);
+   transform: translateY(-2px); 
+  background-color: #374151;
+  /* color: white; */
 }
 
 /* Hamburger */
@@ -129,7 +132,7 @@
     display: block;
   }
 
-  .nav-links {
+  .custom-nav-links {
     position: absolute;
     top: 80px;
     left: -100%;
@@ -146,11 +149,11 @@
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
   }
 
-  .nav-links.show {
+  .custom-nav-links.show {
     left: 0;
   }
 
-  .nav-buttons {
+  .custom-nav-buttons {
     flex-direction: column;
     margin-left: 0;
     width: 90%;
