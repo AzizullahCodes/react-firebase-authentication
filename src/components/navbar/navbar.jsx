@@ -1,11 +1,21 @@
 import React, { useEffect, useState } from "react";
-import getCookie from 'js-cookie';
 import { Link } from "react-router-dom";
 import Cookies from "js-cookie";
+import { getAuth , signOut } from "firebase/auth";
+import { useNavigate } from "react-router-dom";
 const Navbar = ()=>{
-    const logoutHandler = ()=>{
-        Cookies.remove('myToken')
-        window.location.reload()
+    const navigate = useNavigate();
+    const logoutHandler = async()=>{
+        try{
+            const auth = getAuth();
+            await signOut(auth);
+        Cookies.remove('myToken');
+        navigate('/login')
+       
+        }
+        catch(error){
+            console.log(error)
+        }
     }
    
     return(
