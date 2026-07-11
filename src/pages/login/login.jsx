@@ -105,10 +105,24 @@ const LogIn = () => {
     const navigation = useNavigate()
     //signupHandler
     const loginHandler = async ()=>{
-        try{
+        if(!email && !password){
+           Swal.fire({
+  title: "Please enter your login email and password!",
+  icon: "warning",
+})
+return;
+        }
+        else{
+          try{
             const saveUser = await signInWithEmailAndPassword(auth,email,password)
-            alert('user has successfully loggedIn')
-            console.log(saveUser)
+          Swal.fire({
+      title: 'You have Logged In Successfully!',
+      icon: 'success',
+      draggable: true,
+    
+     
+    })
+            // console.log(saveUser)
             navigation('/')
             //get token
             const token = await saveUser?.user.getIdToken();
@@ -121,9 +135,11 @@ const LogIn = () => {
         catch(error){
             console.log(error)
         }
+        
         //clear input
         setEmail('');
         setPassword('')
+        }
     }
   
     

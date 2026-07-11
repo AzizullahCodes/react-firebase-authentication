@@ -80,9 +80,23 @@ const Signup = () => {
     const passRef = useRef(null)
     //signupHandler
     const signupHandler = async ()=>{
-        try{
+       if(!name &&!email && !password){
+         Swal.fire({
+          title: "Please enter your data for sign up!",
+          icon: "warning",
+        })
+
+       }
+       else{
+         try{
             const saveUser = await createUserWithEmailAndPassword(auth,email,password)
-            alert('user has successfully saved in firebase')
+            Swal.fire({
+                 title: 'You have signed up Successfully!',
+                 icon: 'success',
+                 draggable: true,
+               
+                
+               })
             console.log(saveUser)
             //creating an object for storing  in data base
             let obj = {
@@ -107,7 +121,9 @@ const Signup = () => {
         setEmail('');
         setPassword('')
     }
-    //password handle funciton 
+    
+       }
+       //password handle funciton 
 const passwordHandler = () => {
   if (passRef.current.type === "password") {
     passRef.current.type = "text"
@@ -142,14 +158,6 @@ const passwordHandler = () => {
           <div className="input-group">
             <label>Password</label>
             <div className="password-box">
-              {/* <input type="password" placeholder="Create a password"
-              autoComplete="new-password"
-                          onChange={(e)=>{
-            setFormState({
-                ...formState,
-                password : e.target.value
-            })
-            }} ref={passRef} /> */}
              <input type="password" placeholder="Create a password" autoComplete="new-password" 
             onChange={(e)=>setPassword(e.target.value)} value={password} ref={passRef}/>
               <span  onClick={passwordHandler}>👁</span>
