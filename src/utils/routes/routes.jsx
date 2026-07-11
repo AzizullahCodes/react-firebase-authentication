@@ -8,6 +8,7 @@ import Signup from "../../pages/signup/signup";
 import Profile from "../../pages/profilePage/profile";
 import PublicRoutes from "./publicRoutes/publicRoutes";
 import PrivateRoutes from "./privateRoutes/privateRoutes";
+import UserDetailPage from "../../pages/userDetailPage/userDetailPage";
 import getCookie from 'js-cookie';
 import { Navigate } from "react-router-dom";
 
@@ -26,6 +27,7 @@ const AppRoutes = ()=>{
         <Route path="/about" element={<About/>}/>
         <Route path="/contact" element={<Contact/>}/>
         <Route path="/profile" element={<Profile/>}/>
+        <Route path="/userDetailPage/:uid" element={<UserDetailPage/>}/>
        </Route>
 
        {/* catch all routes */}
